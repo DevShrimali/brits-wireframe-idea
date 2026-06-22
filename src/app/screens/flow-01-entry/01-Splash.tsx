@@ -8,7 +8,7 @@ export default function Splash() {
   useEffect(() => {
     const timer = setTimeout(() => {
       navigate("/onboarding");
-    }, 2500);
+    }, 5000);
     return () => clearTimeout(timer);
   }, [navigate]);
 

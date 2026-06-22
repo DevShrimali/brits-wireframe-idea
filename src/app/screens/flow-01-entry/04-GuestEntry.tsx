@@ -47,7 +47,10 @@ export default function GuestEntry() {
       </div>
 
       <div className="space-y-4 pb-8">
-        <Button onClick={() => navigate("/home")} className="w-full">
+        <Button 
+          onClick={() => navigate("/home")} 
+          className="w-full bg-black hover:bg-black/90 text-white rounded-full h-[52px]"
+        >
           Continue as Guest
         </Button>
         <Button variant="ghost" onClick={() => navigate("/login")} className="w-full">

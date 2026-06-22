@@ -89,10 +89,10 @@ export default function Login() {
                 </Button>
               </div>
               
-              <div className="text-center pt-2">
+              <div className="pt-2">
                 <Button 
-                  variant="line" 
                   onClick={() => navigate("/home")}
+                  className="w-full bg-black hover:bg-black/90 text-white rounded-full h-[52px]"
                 >
                   Continue as Guest
                 </Button>

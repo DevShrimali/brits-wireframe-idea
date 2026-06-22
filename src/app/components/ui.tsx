@@ -24,7 +24,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = "primary", size = "md", isLoading, leftIcon, rightIcon, children, ...props }, ref) => {
+  ({ className, variant = "primary", size = "md", isLoading, leftIcon, rightIcon, children, onDrag: _onDrag, onDragStart: _onDragStart, onDragEnd: _onDragEnd, ...props }, ref) => {
     const sizes = {
       sm: "h-9 px-4 text-label-sm rounded-xl",
       md: "h-[52px] px-6 text-label-lg rounded-2xl",
@@ -97,7 +97,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
 /**
  * Card Component
  */
-export const Card = ({ className, children, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
+export const Card = ({ className, children, onDrag: _onDrag, onDragStart: _onDragStart, onDragEnd: _onDragEnd, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
   <motion.div
     whileHover={{ y: -4, scale: 1.01 }}
     transition={{ duration: 0.2 }}
@@ -124,35 +124,35 @@ export const BottomNav = () => {
 
   return (
     <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 w-[90%] max-w-sm">
-      <div className="flex h-[72px] items-center justify-around px-6 bg-background/80 backdrop-blur-2xl border border-border rounded-[32px]">
+      <div className="grid grid-cols-4 h-[76px] items-center bg-background/80 backdrop-blur-2xl border border-border rounded-[32px] px-2 shadow-xl">
         {tabs.map((tab) => (
           <NavLink
             key={tab.path}
             to={tab.path}
             className={({ isActive }) =>
               cn(
-                "relative flex flex-col items-center justify-center transition-all duration-300",
-                isActive ? "text-primary scale-110" : "text-text-secondary hover:text-foreground"
+                "relative flex h-full flex-col items-center justify-center transition-all duration-300 text-center cursor-pointer",
+                isActive ? "text-primary scale-105" : "text-text-secondary hover:text-foreground"
               )
             }
           >
             {({ isActive }) => (
-              <>
-                <tab.icon className="h-6 w-6" strokeWidth={isActive ? 2 : 1.5} />
+              <div className="relative py-2 px-1 flex flex-col items-center justify-center w-full h-[60px]">
+                <tab.icon className="h-5.5 w-5.5 mb-1" strokeWidth={isActive ? 2.5 : 2} />
                 <span className={cn(
-                  "text-[10px] font-bold mt-1 transition-all",
-                  isActive ? "opacity-100" : "opacity-0 h-0 overflow-hidden"
+                  "text-[10px] tracking-wide transition-all",
+                  isActive ? "text-primary font-black opacity-100" : "text-text-secondary font-medium opacity-80"
                 )}>
                   {tab.label}
                 </span>
                 {isActive && (
                   <motion.div
                     layoutId="nav-pill-active"
-                    className="absolute -inset-x-3 -inset-y-2 bg-primary/10 rounded-2xl -z-10"
-                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                    className="absolute inset-x-2 inset-y-0.5 bg-primary/10 rounded-2xl -z-10"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
                   />
                 )}
-              </>
+              </div>
             )}
           </NavLink>
         ))}

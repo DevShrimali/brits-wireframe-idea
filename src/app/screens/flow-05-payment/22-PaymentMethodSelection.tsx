@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router";
 import { AppHeader, Button } from "../../components/ui";
-import { CreditCard, Apple, Smartphone, Wallet } from "lucide-react";
+import { CreditCard, Apple, Smartphone, Wallet, Landmark } from "lucide-react";
 
 export default function PaymentMethodSelection() {
   const navigate = useNavigate();
@@ -12,6 +12,7 @@ export default function PaymentMethodSelection() {
     { id: "google", label: "Google Pay", icon: <Smartphone className="h-6 w-6" />, color: "bg-white text-gray-800 border" },
     { id: "card", label: "Credit or Debit Card", icon: <CreditCard className="h-6 w-6" />, color: "bg-primary/10 text-primary" },
     { id: "wallet", label: "Brit Vibe Wallet", icon: <Wallet className="h-6 w-6" />, color: "bg-pink-500/10 text-pink-500" },
+    { id: "bank", label: "Pay by Bank", icon: <Landmark className="h-6 w-6" />, color: "bg-emerald-500/10 text-emerald-500" },
   ];
 
   return (
